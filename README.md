@@ -76,35 +76,6 @@ sequenceDiagram
 
 ---
 
-## Cómo correrlo localmente y desplegar en Render
-
-### Local
-1. Copia `.env.example` a `.env` y agrega tu API Key exclusiva de MesaYa:
-   ```env
-   PORT=3002
-   PUBLIC_BASE_URL=http://localhost:3002
-   PEY_API_KEY=sk_live_...
-   PEY_WEBHOOK_SECRET=whsec_...
-   GITHUB_REPO_URL=https://github.com/TU-USUARIO/mesaya
-   ```
-2. Instala dependencias, compila y arranca:
-   ```bash
-   npm install
-   npm run build
-   npm start
-   ```
-   *(En Windows PowerShell usa `npm.cmd`).*
-
-### En Render (HTTPS gratis con `render.yaml`)
-1. Sube este repositorio a GitHub (sin `.env`, `node_modules` ni `data/`).
-2. En Render crea un **Web Service** conectado al repo (toma automáticamente `npm install && npm run build` y `npm start`).
-3. Agrega las variables de entorno: `PEY_API_KEY`, `PUBLIC_BASE_URL` (tu URL de Render), `GITHUB_REPO_URL` y `PEY_WEBHOOK_SECRET`.
-4. En `portal.pey.mx` registra el webhook:
-   - URL: `https://TU-APP.onrender.com/api/webhooks/pey`
-   - Eventos: `codi.pn.payment_received` y `codi.qr.payment_received`
-
----
-
 ## Documentación de pey
 
 - Documentación oficial: https://docs.pey.mx
