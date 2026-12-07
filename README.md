@@ -2,7 +2,7 @@
 
 Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**, a **$0.00 de comisión** y sin esperar la terminal bancaria.
 
-*Demo en vivo: https://mesaya-pyzh.onrender.com · Video (máx. 3 min): `[URL-DEL-VIDEO-AQUI]`*
+*Demo en vivo: https://mesaya-pyzh.onrender.com · Video (máx. 3 min): https://youtu.be/3ctZSD9jPFU*
 
 > **Por qué nace:** En taquerías, fondas y cafés de México, dividir una cuenta grande toma 10–15 minutos y cuesta ~3.5% en comisiones de terminal. MesaYa convierte un QR de mesa en una caja colaborativa en tiempo real donde cada quien paga exactamente lo suyo.
 
