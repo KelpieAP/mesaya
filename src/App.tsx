@@ -312,6 +312,16 @@ export default function App() {
               <span className="hidden sm:inline">Cómo funciona</span>
             </button>
 
+            <a
+              href="https://youtu.be/3ctZSD9jPFU"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 rounded-full border border-[#E7E5E0] bg-white px-3 py-1 text-xs font-semibold text-[#141413] transition hover:bg-[#EFECE6]"
+            >
+              <span>▶</span>
+              <span>Video Demo</span>
+            </a>
+
             {config?.githubRepoUrl ? (
               <a
                 href={config.githubRepoUrl}

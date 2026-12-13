@@ -89,6 +89,11 @@ export function CashierTabletView({
         </div>
       </div>
 
+      <div className="mt-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950">
+        <strong>Impacto real en restaurante:</strong> con 30 mesas/día de $450 promedio, CoDi® ahorra{' '}
+        <strong>~$14,175 MXN/mes</strong> frente a terminal bancaria (3.5%).
+      </div>
+
       {/* Live Order Table */}
       <div className="py-5">
         <div className="flex items-center justify-between">

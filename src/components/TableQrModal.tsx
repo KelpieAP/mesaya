@@ -72,6 +72,16 @@ export function TableQrModal({ tableId, businessName, tableLabel, onClose }: Tab
             <Printer className="h-4 w-4" />
             Imprimir tarjetón
           </button>
+          {tableUrl && (
+            <a
+              href={tableUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-1 items-center justify-center rounded-2xl border border-[#E7E5E0] bg-[#FAF9F6] py-2.5 text-xs font-semibold text-[#141413] hover:bg-[#EFECE6]"
+            >
+              Abrir vista comensal
+            </a>
+          )}
         </div>
       </div>
     </div>
