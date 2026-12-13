@@ -200,8 +200,7 @@ export default function App() {
         </button>
         <p className="mt-3 max-w-md text-center text-[11px] leading-relaxed text-[#78716C]">
           Proyecto desarrollado para el <strong>Hackatón México 2026</strong> · Creado por{' '}
-          <strong className="text-[#141413]">Kelpie Alcalá</strong> con asistencia de{' '}
-          <strong className="text-[#141413]">Antigravity</strong>.
+          <strong className="text-[#141413]">Kelpie Alcalá</strong>.
           <br />
           <strong>MesaYa</strong> integra pagos CoDi® mediante el API de pey. No es un producto
           oficial de pey ni de Banco de México.{' '}
@@ -471,7 +470,7 @@ export default function App() {
           <div className="space-y-1">
             <p className="font-medium text-[#141413]">
               Proyecto desarrollado para el <strong>Hackatón México 2026</strong> · Creado por{' '}
-              <strong>Kelpie Alcalá</strong> con asistencia de <strong>Antigravity</strong>.
+              <strong>Kelpie Alcalá</strong>.
             </p>
             <p className="text-[11px]">
               <strong>MesaYa</strong> integra pagos CoDi® mediante el API de pey. No es un producto

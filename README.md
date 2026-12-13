@@ -106,4 +106,4 @@ Toda la lógica de división de cuentas, caja en vivo e integración con el API 
 
 ## Autoría
 
-Proyecto desarrollado para el **Hackatón México 2026** — creado por **Kelpie Alcalá** con asistencia de **Antigravity**.
+Proyecto desarrollado para el **Hackatón México 2026** — creado por **Kelpie Alcalá**.
