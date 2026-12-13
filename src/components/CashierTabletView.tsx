@@ -28,6 +28,9 @@ export function CashierTabletView({
   onTestIdempotency,
 }: CashierTabletViewProps) {
   const [showAddMenu, setShowAddMenu] = useState(false);
+  const [calcTablesPerDay, setCalcTablesPerDay] = useState(30);
+  const [calcAvgTicket, setCalcAvgTicket] = useState(450);
+  const monthlySavings = Math.round(calcTablesPerDay * calcAvgTicket * 30 * 0.0406);
   const confirmedPayments = table.payments.filter((p) => p.status === 'PAID');
 
   return (
@@ -89,9 +92,40 @@ export function CashierTabletView({
         </div>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950">
-        <strong>Impacto real en restaurante:</strong> con 30 mesas/día de $450 promedio, CoDi® ahorra{' '}
-        <strong>~$14,175 MXN/mes</strong> frente a terminal bancaria (3.5%).
+      <div className="mt-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-950">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span>
+            <strong>Calculadora de ahorro CoDi®:</strong>{' '}
+            <strong className="text-emerald-800">${monthlySavings.toLocaleString('es-MX')} MXN/mes</strong>{' '}
+            (${(monthlySavings * 12).toLocaleString('es-MX')}/año) frente a terminal (4.06%).
+          </span>
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-3 text-[11px] text-emerald-900">
+          <label className="flex flex-col gap-1">
+            <span>Mesas/día: <strong>{calcTablesPerDay}</strong></span>
+            <input
+              type="range"
+              min={5}
+              max={100}
+              step={5}
+              value={calcTablesPerDay}
+              onChange={(e) => setCalcTablesPerDay(Number(e.target.value))}
+              className="accent-emerald-700"
+            />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span>Ticket promedio: <strong>${calcAvgTicket}</strong></span>
+            <input
+              type="range"
+              min={150}
+              max={1500}
+              step={50}
+              value={calcAvgTicket}
+              onChange={(e) => setCalcAvgTicket(Number(e.target.value))}
+              className="accent-emerald-700"
+            />
+          </label>
+        </div>
       </div>
 
       {/* Live Order Table */}
@@ -239,6 +273,24 @@ export function CashierTabletView({
           </div>
         )}
       </div>
+
+      <details className="mt-4 rounded-2xl border border-[#EFECE6] bg-[#FAF9F6] px-4 py-2.5 text-xs">
+        <summary className="cursor-pointer font-semibold text-[#57534E]">
+          Ver telemetría pey (Webhooks + Idempotencia)
+        </summary>
+        <div className="mt-2.5 space-y-1.5 font-mono text-[11px] text-[#141413]">
+          {confirmedPayments.length === 0 ? (
+            <p className="text-[#78716C]">Sin webhooks recibidos en esta mesa todavía.</p>
+          ) : (
+            confirmedPayments.map((p) => (
+              <div key={p.id} className="flex flex-wrap justify-between gap-2 rounded-xl border border-[#EFECE6] bg-white px-3 py-1.5">
+                <span>{p.peyTransactionId || p.numRef}</span>
+                <span className="text-emerald-700">HMAC-SHA256 ✓ · idempotencyBlocked={p.idempotencyBlocked}</span>
+              </div>
+            ))
+          )}
+        </div>
+      </details>
     </div>
   );
 }

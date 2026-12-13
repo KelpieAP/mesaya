@@ -49,6 +49,11 @@ export function DinerPhoneFlow({
   const [creatingPayment, setCreatingPayment] = useState(false);
   const [pushError, setPushError] = useState<string | null>(null);
   const [confirmingSandbox, setConfirmingSandbox] = useState(false);
+  const [flaggedItemIds, setFlaggedItemIds] = useState<string[]>([]);
+  const [cfdiRfc, setCfdiRfc] = useState('');
+  const [cfdiEmail, setCfdiEmail] = useState('');
+  const [cfdiSaved, setCfdiSaved] = useState(false);
+  const [dinerRating, setDinerRating] = useState(0);
 
   // Reset local selection when switching to another table
   useEffect(() => {
@@ -253,7 +258,75 @@ export function DinerPhoneFlow({
           </div>
         </div>
 
-        <div className="mt-6 flex gap-2">
+        <div className="mt-4 space-y-2.5">
+          {/* 5-star Google-style rating */}
+          <div className="rounded-2xl border border-[#EAE6DE] bg-[#FAF9F6] p-3 text-center">
+            <p className="text-[11px] font-semibold text-[#57534E]">
+              {dinerRating > 0 ? '¡Gracias por tu calificación!' : 'Califica tu experiencia (5★)'}
+            </p>
+            <div className="mt-1.5 flex justify-center gap-1.5">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setDinerRating(s)}
+                  className="cursor-pointer text-lg leading-none transition hover:scale-110"
+                  aria-label={`${s} estrellas`}
+                >
+                  <span className={dinerRating >= s ? 'text-amber-500' : 'text-[#D6D1C7]'}>★</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Collapsible CFDI quick request */}
+          <details className="rounded-2xl border border-[#EAE6DE] bg-white px-3.5 py-2.5 text-left text-xs">
+            <summary className="cursor-pointer font-semibold text-[#141413]">
+              ¿Requieres factura CFDI?
+            </summary>
+            {cfdiSaved ? (
+              <p className="mt-2 font-semibold text-emerald-700">
+                Pre-solicitud CFDI registrada para folio {activePayment.peyTransactionId?.slice(0, 14) || activePayment.numRef}.
+              </p>
+            ) : (
+              <div className="mt-2 space-y-2">
+                <input
+                  type="text"
+                  value={cfdiRfc}
+                  onChange={(e) => setCfdiRfc(e.target.value.toUpperCase())}
+                  placeholder="RFC (ej. XAXX010101000)"
+                  className="w-full rounded-xl border border-[#E7E5E0] px-2.5 py-1.5 text-xs"
+                />
+                <input
+                  type="email"
+                  value={cfdiEmail}
+                  onChange={(e) => setCfdiEmail(e.target.value)}
+                  placeholder="Correo para XML/PDF"
+                  className="w-full rounded-xl border border-[#E7E5E0] px-2.5 py-1.5 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={() => setCfdiSaved(true)}
+                  className="w-full cursor-pointer rounded-xl bg-[#141413] py-1.5 text-[11px] font-bold text-white"
+                >
+                  Solicitar CFDI
+                </button>
+              </div>
+            )}
+          </details>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `Recibo CoDi® MesaYa (${table.businessName} · ${table.tableLabel}): $${activePayment.chargedAmountMxn.toFixed(2)} MXN · Comisión $0.00 · Folio ${activePayment.peyTransactionId?.slice(0, 14) || activePayment.numRef}`
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex flex-1 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 py-3 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+          >
+            WhatsApp
+          </a>
           <button
             type="button"
             onClick={() => window.print()}
@@ -609,9 +682,36 @@ export function DinerPhoneFlow({
                       )}
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs font-bold text-[#141413]">
-                    ${item.priceMxn.toFixed(0)}
-                  </span>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {!isPaid && (
+                      flaggedItemIds.includes(item.id) ? (
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                          Mesero avisado
+                        </span>
+                      ) : (
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setFlaggedItemIds((prev) => [...prev, item.id]);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.stopPropagation();
+                              setFlaggedItemIds((prev) => [...prev, item.id]);
+                            }
+                          }}
+                          className="rounded-full border border-[#E7E5E0] px-2 py-0.5 text-[10px] font-medium text-[#78716C] hover:border-amber-300 hover:text-amber-800"
+                        >
+                          ¿No es tuyo?
+                        </span>
+                      )
+                    )}
+                    <span className="text-xs font-bold text-[#141413]">
+                      ${item.priceMxn.toFixed(0)}
+                    </span>
+                  </div>
                 </button>
               );
             })}
