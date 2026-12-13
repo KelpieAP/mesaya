@@ -393,6 +393,16 @@ export default function App() {
           </div>
         </div>
 
+                {/* Quick-start 3-step bar */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white/90 px-4 py-2.5 text-xs font-medium text-neutral-700 shadow-2xs">
+          <span className="font-bold text-neutral-900">Cómo probar en 3 pasos:</span>
+          <span className="rounded-full bg-neutral-100 px-3 py-1">1. Elige platillos en el celular</span>
+          <span className="text-neutral-400">→</span>
+          <span className="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-800">2. Paga con CoDi® ($0.01 Demo)</span>
+          <span className="text-neutral-400">→</span>
+          <span className="rounded-full bg-neutral-100 px-3 py-1">3. Caja conciliada en vivo</span>
+        </div>
+
         {/* Dual Device Stage */}
         {loadingTable || !table ? (
           <div className="flex h-80 items-center justify-center">
