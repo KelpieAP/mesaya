@@ -16,6 +16,7 @@ import type {
   SystemConfigStatus,
   TablePayment,
 } from '../../shared/types';
+import { ReceiptModal } from './ReceiptModal';
 
 interface DinerPhoneFlowProps {
   table: RestaurantTable;
@@ -54,6 +55,7 @@ export function DinerPhoneFlow({
   const [cfdiEmail, setCfdiEmail] = useState('');
   const [cfdiSaved, setCfdiSaved] = useState(false);
   const [dinerRating, setDinerRating] = useState(0);
+  const [showReceiptModal, setShowReceiptModal] = useState(false);
 
   // Reset local selection when switching to another table
   useEffect(() => {
@@ -329,7 +331,7 @@ export function DinerPhoneFlow({
           </a>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => setShowReceiptModal(true)}
             className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-[#E7E5E0] bg-white py-3 text-xs font-semibold text-[#141413] hover:bg-[#FAF9F6]"
           >
             <Printer className="h-3.5 w-3.5" />
@@ -343,6 +345,29 @@ export function DinerPhoneFlow({
             Listo
           </button>
         </div>
+
+        {showReceiptModal && (
+          <ReceiptModal
+            onClose={() => setShowReceiptModal(false)}
+            accentColor="#B45309"
+            badgeText="PAGADO CON CODI® · $0.00 COMISIÓN"
+            title={table.businessName}
+            subtitle={`${table.tableLabel} · ${table.neighborhood}`}
+            folio={activePayment.peyTransactionId?.slice(0, 14) || activePayment.numRef}
+            rows={[
+              { label: 'Comensal', value: activePayment.payerName, bold: true },
+              { label: 'Método de pago', value: 'CoDi® / SPEI Banxico' },
+              { label: 'Comisión bancaria', value: '$0.00 MXN' },
+              ...(cfdiSaved && cfdiRfc ? [{ label: 'Pre-solicitud CFDI', value: cfdiRfc }] : []),
+            ]}
+            items={paidItems.map((it) => ({
+              label: it.name,
+              amount: `$${it.priceMxn.toFixed(2)}`,
+            }))}
+            totalLabel="Total pagado con CoDi®"
+            totalValue={`$${activePayment.chargedAmountMxn.toFixed(2)} MXN`}
+          />
+        )}
       </div>
     );
   }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Loader2, Printer, X } from 'lucide-react';
+import { printIsolatedHtml } from './ReceiptModal';
 
 interface TableQrModalProps {
   tableId: string;
@@ -66,7 +67,18 @@ export function TableQrModal({ tableId, businessName, tableLabel, onClose }: Tab
         <div className="no-print mt-5 flex gap-2">
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() =>
+              printIsolatedHtml(
+                `Hablador ${businessName} - ${tableLabel}`,
+                `<div class="sheet" style="text-align:center;">
+                  <span class="badge">PAGA EN TU MESA · CODI® $0 COMISIÓN</span>
+                  <h1>${businessName}</h1>
+                  <p class="sub">${tableLabel}</p>
+                  ${qrDataUrl ? `<div class="qr-wrap"><img src="${qrDataUrl}" alt="QR Mesa" style="width:210px;height:210px;" /></div>` : ''}
+                  <p class="foot">Escanea para dividir la cuenta, elegir tus platillos y pagar con CoDi® sin esperar terminal.<br/>${tableUrl}</p>
+                </div>`
+              )
+            }
             className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-[#141413] py-2.5 text-xs font-semibold text-white hover:bg-[#292927]"
           >
             <Printer className="h-4 w-4" />
