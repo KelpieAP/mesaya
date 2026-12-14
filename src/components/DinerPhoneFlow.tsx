@@ -360,12 +360,27 @@ export function DinerPhoneFlow({
               { label: 'Comisión bancaria', value: '$0.00 MXN' },
               ...(cfdiSaved && cfdiRfc ? [{ label: 'Pre-solicitud CFDI', value: cfdiRfc }] : []),
             ]}
-            items={paidItems.map((it) => ({
-              label: it.name,
-              amount: `$${it.priceMxn.toFixed(2)}`,
-            }))}
-            totalLabel="Total pagado con CoDi®"
-            totalValue={`$${activePayment.chargedAmountMxn.toFixed(2)} MXN`}
+            items={[
+              ...paidItems.map((it) => ({
+                label: it.name,
+                amount: `$${it.priceMxn.toFixed(2)}`,
+              })),
+              ...(activePayment.tipMxn > 0
+                ? [
+                    {
+                      label: `Propina (${activePayment.tipPercent}%)`,
+                      amount: `$${activePayment.tipMxn.toFixed(2)}`,
+                    },
+                  ]
+                : []),
+            ]}
+            totalLabel="Total de tu parte"
+            totalValue={`$${(activePayment.billAmountMxn + activePayment.tipMxn).toFixed(2)} MXN`}
+            demoNote={
+              activePayment.isDemoPesoMode
+                ? 'Modo Demo Jurado: cobro real enviado a Banxico CoDi® por $0.01 MXN'
+                : undefined
+            }
           />
         )}
       </div>
@@ -665,20 +680,24 @@ export function DinerPhoneFlow({
               const isPaid = item.status === 'paid';
               const isSelected = selectedItemIds.includes(item.id);
               return (
-                <button
+                <div
                   key={item.id}
-                  type="button"
-                  disabled={isPaid}
-                  onClick={() => toggleItem(item.id)}
-                  className={`flex w-full items-center justify-between gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition ${
+                  className={`flex w-full items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 transition ${
                     isPaid
-                      ? 'cursor-default border-transparent bg-emerald-50/60 opacity-75'
+                      ? 'border-transparent bg-emerald-50/60 opacity-75'
                       : isSelected
-                        ? 'cursor-pointer border-[#141413] bg-[#FAF9F6]'
-                        : 'cursor-pointer border-[#EFECE6] bg-white hover:border-[#D6D1C7]'
+                        ? 'border-[#141413] bg-[#FAF9F6]'
+                        : 'border-[#EFECE6] bg-white hover:border-[#D6D1C7]'
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={isPaid}
+                    onClick={() => toggleItem(item.id)}
+                    className={`flex min-w-0 flex-1 items-center gap-2.5 text-left ${
+                      isPaid ? 'cursor-default' : 'cursor-pointer'
+                    }`}
+                  >
                     <div
                       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                         isPaid
@@ -692,7 +711,7 @@ export function DinerPhoneFlow({
                     </div>
                     <div className="min-w-0">
                       <p
-                        className={`truncate text-xs font-semibold ${
+                        className={`text-xs font-semibold leading-snug ${
                           isPaid ? 'text-[#78716C] line-through' : 'text-[#141413]'
                         }`}
                       >
@@ -706,7 +725,7 @@ export function DinerPhoneFlow({
                         </p>
                       )}
                     </div>
-                  </div>
+                  </button>
                   <div className="flex shrink-0 items-center gap-2">
                     {!isPaid && (
                       flaggedItemIds.includes(item.id) ? (
@@ -714,30 +733,20 @@ export function DinerPhoneFlow({
                           Mesero avisado
                         </span>
                       ) : (
-                        <span
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setFlaggedItemIds((prev) => [...prev, item.id]);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.stopPropagation();
-                              setFlaggedItemIds((prev) => [...prev, item.id]);
-                            }
-                          }}
-                          className="rounded-full border border-[#E7E5E0] px-2 py-0.5 text-[10px] font-medium text-[#78716C] hover:border-amber-300 hover:text-amber-800"
+                        <button
+                          type="button"
+                          onClick={() => setFlaggedItemIds((prev) => [...prev, item.id])}
+                          className="cursor-pointer rounded-full border border-[#E7E5E0] px-2 py-0.5 text-[10px] font-medium text-[#78716C] hover:border-amber-300 hover:text-amber-800"
                         >
                           ¿No es tuyo?
-                        </span>
+                        </button>
                       )
                     )}
                     <span className="text-xs font-bold text-[#141413]">
                       ${item.priceMxn.toFixed(0)}
                     </span>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

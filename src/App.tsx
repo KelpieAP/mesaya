@@ -6,7 +6,6 @@ import { CashierTabletView } from './components/CashierTabletView';
 import { TableQrModal } from './components/TableQrModal';
 import { LegalModal } from './components/LegalModals';
 import { ProjectStorySection } from './components/ProjectStorySection';
-import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 import { CompactMenu } from './components/CompactMenu';
 import { RevealSection } from './components/RevealSection';
 
@@ -167,7 +166,7 @@ export default function App() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-between bg-[#FAF7F2] px-3 py-5">
         {toast && (
-          <div className="fixed top-4 right-4 z-50 rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-2.5 text-xs font-semibold shadow-lg">
+          <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-2.5 text-xs font-semibold shadow-lg">
             {toast.text}
           </div>
         )}
@@ -227,7 +226,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
       {toast && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-3 text-xs font-semibold shadow-lg">
+        <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-rose-600'}`} />
             <span>{toast.text}</span>
@@ -252,9 +251,6 @@ export default function App() {
             <a href="#celular-mesa" className="hidden hover:text-[#1C1917] sm:inline">
               Mesa en vivo
             </a>
-            <a href="#motor-codi" className="hidden hover:text-[#1C1917] sm:inline">
-              Ahorro 0%
-            </a>
             <CompactMenu
               isDemoPesoMode={isDemoPesoMode}
               onToggleDemoPeso={() => setIsDemoPesoMode((v) => !v)}
@@ -270,7 +266,8 @@ export default function App() {
       </header>
 
       {/* 50/50 Asymmetric Bistro Editorial Hero */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-10 pb-16 sm:px-10 lg:grid-cols-12 lg:pt-14 lg:pb-20">
+      <main>
+        <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-10 pb-16 sm:px-10 lg:grid-cols-12 lg:pt-14 lg:pb-20">
         <div className="space-y-6 lg:col-span-6">
           <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#B45309] uppercase">
             <span className="h-2 w-2 rounded-full bg-emerald-600" />
@@ -388,16 +385,14 @@ export default function App() {
       </section>
 
       {/* Scroll Section 3: Matching Motor CoDi + Project Story */}
-      <main className="mx-auto max-w-7xl px-5 pb-12 sm:px-10">
-        <RevealSection delayMs={60}>
-          <LiveEngineShowcase />
-        </RevealSection>
+      <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-10">
         <RevealSection delayMs={120}>
           <ProjectStorySection
             githubRepoUrl={config?.githubRepoUrl}
             onOpenCodeModal={() => setLegalModal('code')}
           />
         </RevealSection>
+      </section>
       </main>
 
       {/* Required Fine-Print Footer */}

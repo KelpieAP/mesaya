@@ -256,16 +256,23 @@ export function CashierTabletView({
                         <ShieldCheck className="h-3 w-3 text-emerald-700" />
                         {testingIdempotencyId === p.id
                           ? 'Probando...'
-                          : `Idempotencia (${p.idempotencyBlocked})`}
+                          : `Anti-duplicado (${p.idempotencyBlocked})`}
                       </button>
                     )}
-                    <span
-                      className={`font-extrabold ${
-                        isCash ? 'text-[#57534E]' : 'text-emerald-700'
-                      }`}
-                    >
-                      +${p.chargedAmountMxn.toFixed(2)}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`font-extrabold ${
+                          isCash ? 'text-[#57534E]' : 'text-emerald-700'
+                        }`}
+                      >
+                        +${(p.billAmountMxn + p.tipMxn).toFixed(2)}
+                      </span>
+                      {p.isDemoPesoMode && !isCash && (
+                        <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800">
+                          Demo $0.01
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               );

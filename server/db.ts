@@ -290,7 +290,7 @@ export function getTableDetail(tableId: string): RestaurantTable | null {
     (p) => p.status === 'PAID' && p.peyMethod !== 'cash'
   );
   const savedCommissionMxn = round2(
-    confirmedCodiPayments.reduce((acc, p) => acc + p.billAmountMxn * 0.036 + 3, 0)
+    confirmedCodiPayments.reduce((acc, p) => acc + p.billAmountMxn * 0.0406, 0)
   );
 
   const enrichedItems: TableItem[] = items.map((it) => {
