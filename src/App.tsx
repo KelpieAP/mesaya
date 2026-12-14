@@ -6,6 +6,7 @@ import { CashierTabletView } from './components/CashierTabletView';
 import { TableQrModal } from './components/TableQrModal';
 import { LegalModal } from './components/LegalModals';
 import { ProjectStorySection } from './components/ProjectStorySection';
+import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 
 interface TableSummary {
   id: string;
@@ -478,6 +479,7 @@ export default function App() {
           </div>
         )}
 
+        <LiveEngineShowcase />
         <ProjectStorySection
           githubRepoUrl={config?.githubRepoUrl}
           onOpenCodeModal={() => setLegalModal('code')}
