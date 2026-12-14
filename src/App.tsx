@@ -253,7 +253,13 @@ export default function App() {
             </a>
             <CompactMenu
               isDemoPesoMode={isDemoPesoMode}
-              onToggleDemoPeso={() => setIsDemoPesoMode((v) => !v)}
+              onToggleDemoPeso={() => {
+                setIsDemoPesoMode((v) => {
+                  const next = !v;
+                  showToast('ok', next ? 'Modo Jurado ($0.01 MXN) activado.' : 'Modo Monto Real activado.');
+                  return next;
+                });
+              }}
               peyMode={config?.peyMode}
               videoUrl="https://youtu.be/3ctZSD9jPFU"
               githubRepoUrl={config?.githubRepoUrl}

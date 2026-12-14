@@ -56,6 +56,7 @@ export function DinerPhoneFlow({
   const [cfdiSaved, setCfdiSaved] = useState(false);
   const [dinerRating, setDinerRating] = useState(0);
   const [showReceiptModal, setShowReceiptModal] = useState(false);
+  const [qrSecondsLeft, setQrSecondsLeft] = useState(900);
 
   // Reset local selection when switching to another table
   useEffect(() => {
@@ -75,6 +76,19 @@ export function DinerPhoneFlow({
   const activePayment: TablePayment | null = activePaymentId
     ? table.payments.find((p) => p.id === activePaymentId) || null
     : null;
+
+  useEffect(() => {
+    if (!activePayment || activePayment.status !== 'PENDING') {
+      setQrSecondsLeft(900);
+      return;
+    }
+    const elapsed = Math.floor((Date.now() - new Date(activePayment.createdAt).getTime()) / 1000);
+    setQrSecondsLeft(Math.max(0, 900 - Math.max(0, elapsed)));
+    const timer = window.setInterval(() => {
+      setQrSecondsLeft((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [activePayment?.id, activePayment?.status, activePayment?.createdAt]);
 
   // Automatically transition to Receipt step when SSE confirms payment
   useEffect(() => {
@@ -571,6 +585,9 @@ export function DinerPhoneFlow({
             </>
           ) : (
             <div className="space-y-1.5">
+              <div className="flex items-center justify-center gap-1.5 rounded-xl bg-amber-50/90 px-3 py-1.5 font-mono text-[10px] font-bold text-amber-900">
+                <span>Vigencia CoDi®: {String(Math.floor(qrSecondsLeft / 60)).padStart(2, '0')}:{String(qrSecondsLeft % 60).padStart(2, '0')}</span>
+              </div>
               <button
                 type="button"
                 disabled={confirmingSandbox}
