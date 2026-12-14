@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Code2, HelpCircle, Loader2, Utensils } from 'lucide-react';
+import { ArrowDown, Loader2, QrCode, Utensils } from 'lucide-react';
 import type { RestaurantTable, SystemConfigStatus, TablePayment } from '../shared/types';
 import { DinerPhoneFlow } from './components/DinerPhoneFlow';
 import { CashierTabletView } from './components/CashierTabletView';
@@ -7,6 +7,8 @@ import { TableQrModal } from './components/TableQrModal';
 import { LegalModal } from './components/LegalModals';
 import { ProjectStorySection } from './components/ProjectStorySection';
 import { LiveEngineShowcase } from './components/LiveEngineShowcase';
+import { CompactMenu } from './components/CompactMenu';
+import { RevealSection } from './components/RevealSection';
 
 interface TableSummary {
   id: string;
@@ -29,7 +31,6 @@ export default function App() {
 
   const [table, setTable] = useState<RestaurantTable | null>(null);
   const [loadingTable, setLoadingTable] = useState(true);
-  const [mobileDevice, setMobileDevice] = useState<'phone' | 'cashier'>('phone');
   const [isDemoPesoMode, setIsDemoPesoMode] = useState(true);
 
   const [showTableQrModal, setShowTableQrModal] = useState(false);
@@ -162,16 +163,15 @@ export default function App() {
     }
   };
 
-  // --- CLEAN FULL-SCREEN DINER MODE WHEN SCANNED FROM TABLE QR ---
   if (isDinerOnlyMode) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-between bg-[#FAF9F6] px-3 py-5">
+      <div className="flex min-h-screen flex-col items-center justify-between bg-[#FAF7F2] px-3 py-5">
         {toast && (
-          <div className="fixed top-4 right-4 z-50 rounded-2xl border border-[#E7E5E0] bg-white px-4 py-2.5 text-xs font-semibold shadow-lg">
+          <div className="fixed top-4 right-4 z-50 rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-2.5 text-xs font-semibold shadow-lg">
             {toast.text}
           </div>
         )}
-        <div className="w-full max-w-md rounded-3xl border border-[#E7E5E0] bg-white shadow-sm">
+        <div className="w-full max-w-md rounded-3xl border border-[#E7E0D5] bg-[#FFFDF9] shadow-sm">
           {loadingTable || !table ? (
             <div className="flex h-80 items-center justify-center">
               <Loader2 className="h-6 w-6 animate-spin text-[#78716C]" />
@@ -201,14 +201,14 @@ export default function App() {
         </button>
         <p className="mt-3 max-w-md text-center text-[11px] leading-relaxed text-[#78716C]">
           Proyecto desarrollado para el <strong>Hackatón México 2026</strong> · Creado por{' '}
-          <strong className="text-[#141413]">Kelpie Alcalá</strong>.
+          <strong className="text-[#1C1917]">Kelpie Alcalá</strong>.
           <br />
           <strong>MesaYa</strong> integra pagos CoDi® mediante el API de pey. No es un producto
           oficial de pey ni de Banco de México.{' '}
           <button
             type="button"
             onClick={() => setLegalModal('privacy')}
-            className="cursor-pointer font-semibold text-[#141413] underline"
+            className="cursor-pointer font-semibold text-[#1C1917] underline"
           >
             Aviso de Privacidad
           </button>
@@ -225,243 +225,150 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
-      {/* Toast */}
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
       {toast && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl border border-[#E7E5E0] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                toast.type === 'ok' ? 'bg-emerald-600' : 'bg-rose-600'
-              }`}
-            />
+            <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-rose-600'}`} />
             <span>{toast.text}</span>
           </div>
         </div>
       )}
 
-      {/* Single Clean Top Bar */}
-      <header className="border-b border-[#EFECE6] bg-[#FAF9F6]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#141413] text-white">
-                <Utensils className="h-4 w-4" />
-              </div>
-              <span className="font-serif-display text-2xl leading-none text-[#141413]">
-                MesaYa
-              </span>
+      {/* Minimal Bistro Editorial Header */}
+      <header className="sticky top-0 z-40 border-b border-[#E7E0D5] bg-[#FAF7F2]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1C1917] text-[#FAF7F2]">
+              <Utensils className="h-4 w-4" />
             </div>
-
-            {/* Subtle table selector pills */}
-            <div className="hidden items-center gap-1.5 md:flex">
-              {tables.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => selectTable(t.id)}
-                  className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition ${
-                    t.id === activeTableId
-                      ? 'bg-[#141413] text-white'
-                      : 'text-[#57534E] hover:bg-[#EFECE6]'
-                  }`}
-                >
-                  {t.businessName} · {t.tableLabel}
-                </button>
-              ))}
+            <div>
+              <span className="text-lg font-extrabold tracking-tight text-[#1C1917]">MesaYa</span>
+              <span className="hidden text-sm font-medium text-[#78716C] sm:inline"> · Taquerías &amp; Bistrós</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            {/* Compact Demo $0.01 switch */}
-            <button
-              type="button"
-              onClick={() => setIsDemoPesoMode((v) => !v)}
-              title="Activa cobro simbólico de $0.01 MXN por CoDi para probar en vivo"
-              className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                isDemoPesoMode
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-[#E7E5E0] bg-white text-[#57534E]'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  isDemoPesoMode ? 'bg-emerald-600' : 'bg-[#A8A29E]'
-                }`}
-              />
-              Demo $0.01 MXN
-            </button>
-
-            {config && (
-              <span className="hidden items-center gap-1.5 rounded-full border border-[#E7E5E0] bg-white px-2.5 py-1 text-[11px] font-medium text-[#57534E] sm:inline-flex">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    config.peyMode === 'production' ? 'bg-emerald-600' : 'bg-amber-500'
-                  }`}
-                />
-                {config.peyMode === 'production' ? 'Producción' : 'Prueba local'}
-              </span>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setLegalModal('howto')}
-              aria-label="Cómo funciona"
-              className="flex cursor-pointer items-center gap-1 rounded-full border border-[#E7E5E0] bg-white px-2.5 py-1 text-xs font-medium text-[#57534E] hover:bg-[#EFECE6]"
-            >
-              <HelpCircle className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Cómo funciona</span>
-            </button>
-
-            <a
-              href="https://youtu.be/3ctZSD9jPFU"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 rounded-full border border-[#E7E5E0] bg-white px-3 py-1 text-xs font-semibold text-[#141413] transition hover:bg-[#EFECE6]"
-            >
-              <span>▶</span>
-              <span>Video Demo</span>
+          <div className="flex items-center gap-5 text-sm font-semibold text-[#57534E]">
+            <a href="#celular-mesa" className="hidden hover:text-[#1C1917] sm:inline">
+              Mesa en vivo
             </a>
-
-            {config?.githubRepoUrl ? (
-              <a
-                href={config.githubRepoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-full bg-[#F2EFE9] px-3 py-1 text-xs font-semibold text-[#141413] transition hover:bg-[#E7E2D8]"
-              >
-                <Code2 className="h-3.5 w-3.5" />
-                <span>Ver el código</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setLegalModal('code')}
-                className="flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F2EFE9] px-3 py-1 text-xs font-semibold text-[#141413] transition hover:bg-[#E7E2D8]"
-              >
-                <Code2 className="h-3.5 w-3.5" />
-                <span>Ver el código</span>
-              </button>
-            )}
+            <a href="#motor-codi" className="hidden hover:text-[#1C1917] sm:inline">
+              Ahorro 0%
+            </a>
+            <CompactMenu
+              isDemoPesoMode={isDemoPesoMode}
+              onToggleDemoPeso={() => setIsDemoPesoMode((v) => !v)}
+              peyMode={config?.peyMode}
+              videoUrl="https://youtu.be/3ctZSD9jPFU"
+              githubRepoUrl={config?.githubRepoUrl}
+              onOpenHowTo={() => setLegalModal('howto')}
+              onOpenCode={() => setLegalModal('code')}
+              onOpenPrivacy={() => setLegalModal('privacy')}
+            />
           </div>
-        </div>
-
-        {/* Mobile table selector */}
-        <div className="flex gap-1.5 overflow-x-auto px-4 pb-2.5 md:hidden">
-          {tables.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => selectTable(t.id)}
-              className={`shrink-0 cursor-pointer rounded-full px-3 py-1 text-xs font-medium ${
-                t.id === activeTableId
-                  ? 'bg-[#141413] text-white'
-                  : 'border border-[#E7E5E0] bg-white text-[#57534E]'
-              }`}
-            >
-              {t.businessName} · {t.tableLabel}
-            </button>
-          ))}
         </div>
       </header>
 
-      {/* Main Stage */}
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {/* Calm 2-line Hero */}
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E7E5E0] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#57534E] shadow-2xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-            Hackatón México 2026 · Proyecto participante
+      {/* 50/50 Asymmetric Bistro Editorial Hero */}
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-10 pb-16 sm:px-10 lg:grid-cols-12 lg:pt-14 lg:pb-20">
+        <div className="space-y-6 lg:col-span-6">
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#B45309] uppercase">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+            Cero Comisión · CoDi® en Mesa
           </div>
-          <h1 className="font-serif-display text-4xl leading-tight text-[#141413] sm:text-5xl">
-            Cada quien paga lo suyo, sin esperar la terminal.
+
+          <h1 className="font-editorial text-5xl leading-[0.96] text-[#1C1917] sm:text-7xl">
+            Divide la cuenta, <em className="italic text-[#B45309]">paga en 4 segundos.</em>
           </h1>
-          <p className="mt-2.5 text-sm text-[#57534E]">
-            Prueba en el celular como comensal y mira cómo se concilia la caja del negocio al
-            instante con CoDi® ($0 comisión).
+
+          <p className="max-w-lg text-base leading-relaxed text-[#57534E] sm:text-lg">
+            El comensal escanea el QR de su mesa, elige sus platillos o divide en partes iguales y
+            liquida directo por SPEI sin esperar al mesero ni pagar 4.06% de terminal.
           </p>
 
-          {/* Mobile view switcher */}
-          <div className="mt-5 inline-flex rounded-full border border-[#E7E5E0] bg-white p-1 lg:hidden">
+          {/* Table switcher */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {tables.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => selectTable(t.id)}
+                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  t.id === activeTableId
+                    ? 'bg-[#1C1917] text-[#FAF7F2] shadow-sm'
+                    : 'border border-[#D6CEC2] bg-[#FFFDF9] text-[#57534E] hover:border-[#1C1917]'
+                }`}
+              >
+                {t.businessName} · {t.tableLabel}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#vista-mesero"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1C1917] px-6 py-3.5 text-sm font-bold text-[#FAF7F2] transition hover:bg-[#2E2A27]"
+            >
+              Ver vista de mesero <ArrowDown className="h-4 w-4" />
+            </a>
             <button
               type="button"
-              onClick={() => setMobileDevice('phone')}
-              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold ${
-                mobileDevice === 'phone' ? 'bg-[#141413] text-white' : 'text-[#57534E]'
-              }`}
+              onClick={() => setShowTableQrModal(true)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D6CEC2] bg-[#FFFDF9] px-5 py-3.5 text-sm font-semibold text-[#1C1917] transition hover:bg-[#F3EFE8]"
             >
-              Celular del comensal
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileDevice('cashier')}
-              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold ${
-                mobileDevice === 'cashier' ? 'bg-[#141413] text-white' : 'text-[#57534E]'
-              }`}
-            >
-              Pantalla de caja
+              <QrCode className="h-4 w-4 text-[#B45309]" />
+              Imprimir hablador QR
             </button>
           </div>
         </div>
 
-                {/* Quick-start 3-step bar */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white/90 px-4 py-2.5 text-xs font-medium text-neutral-700 shadow-2xs">
-          <span className="font-bold text-neutral-900">Cómo probar en 3 pasos:</span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1">1. Elige platillos en el celular</span>
-          <span className="text-neutral-400">→</span>
-          <span className="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-800">2. Paga con CoDi® ($0.01 Demo)</span>
-          <span className="text-neutral-400">→</span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1">3. Caja conciliada en vivo</span>
-        </div>
-
-        {/* Dual Device Stage */}
-        {loadingTable || !table ? (
-          <div className="flex h-80 items-center justify-center">
-            <Loader2 className="h-7 w-7 animate-spin text-[#78716C]" />
-          </div>
-        ) : (
-          <div className="mt-8 grid items-start gap-10 lg:grid-cols-12">
-            {/* LEFT: COMENSAL PHONE MOCKUP */}
-            <div
-              className={`flex flex-col items-center lg:col-span-5 ${
-                mobileDevice === 'phone' ? 'flex' : 'hidden lg:flex'
-              }`}
-            >
-              <span className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-[#78716C]">
-                Vista del comensal (celular)
-              </span>
-
-              {/* Realistic sleek phone bezel on sm+ */}
-              <div className="w-full max-w-[365px] overflow-hidden rounded-[36px] border border-[#E2DFD8] bg-white shadow-xl sm:rounded-[46px] sm:border-[10px] sm:border-[#1C1B1A] sm:shadow-2xl">
-                {/* Subtle speaker notch on desktop frame */}
-                <div className="hidden justify-center bg-white pt-2.5 pb-1 sm:flex">
-                  <div className="h-1.5 w-16 rounded-full bg-[#E7E5E0]" />
-                </div>
-
-                <div className="min-h-[540px] flex flex-col">
-                  <DinerPhoneFlow
-                    table={table}
-                    config={config}
-                    isDemoPesoMode={isDemoPesoMode}
-                    onRefreshTable={setTable}
-                    onResetTable={() => void handleReset()}
-                    onError={(msg) => showToast('err', msg)}
-                  />
-                </div>
+        {/* Right: Realistic Diner iPhone Mockup */}
+        <div id="celular-mesa" className="relative flex justify-center lg:col-span-6">
+          <div className="bistro-glow pointer-events-none absolute top-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(217,119,6,0.16),transparent_70%)]" />
+          <div className="phone-float relative z-10 w-full max-w-[375px] overflow-hidden rounded-[44px] border-[10px] border-[#18181B] bg-[#FFFDF9] shadow-2xl">
+            <div className="flex justify-center bg-[#FFFDF9] pt-2.5 pb-1">
+              <div className="h-5 w-24 rounded-full bg-[#18181B]" />
+            </div>
+            {loadingTable || !table ? (
+              <div className="flex h-[520px] items-center justify-center">
+                <Loader2 className="h-7 w-7 animate-spin text-[#78716C]" />
               </div>
+            ) : (
+              <div className="min-h-[540px]">
+                <DinerPhoneFlow
+                  table={table}
+                  config={config}
+                  isDemoPesoMode={isDemoPesoMode}
+                  onRefreshTable={setTable}
+                  onResetTable={() => void handleReset()}
+                  onError={(msg) => showToast('err', msg)}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Scroll Section 2: Floor Operations (Waiter POS + Printable Table QR) */}
+      <section id="vista-mesero" className="border-t border-[#E7E0D5] bg-[#F5F0E7] py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-10">
+          <RevealSection>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold tracking-[0.12em] text-[#78716C] uppercase">
+                  Operación en piso
+                </p>
+                <h2 className="font-editorial text-4xl text-[#1C1917] sm:text-5xl">
+                  Monitor de mesero y hablador imprimible
+                </h2>
+              </div>
+              <span className="text-xs font-semibold text-[#57534E]">
+                Actualización instantánea vía Webhook HMAC + SSE
+              </span>
             </div>
 
-            {/* RIGHT: MESERO / CAJA TABLET POS */}
-            <div
-              className={`lg:col-span-7 ${
-                mobileDevice === 'cashier' ? 'block' : 'hidden lg:block'
-              }`}
-            >
-              <span className="mb-3 block text-center text-[11px] font-semibold uppercase tracking-widest text-[#78716C] lg:text-left">
-                Vista del mesero / caja (en vivo)
-              </span>
-
-              <div className="overflow-hidden rounded-[28px] border border-[#E2DFD8] bg-white shadow-lg">
+            {table && (
+              <div className="overflow-hidden rounded-3xl border border-[#E7E0D5] bg-[#FFFDF9] shadow-sm">
                 <CashierTabletView
                   table={table}
                   addingDish={addingDish}
@@ -475,44 +382,43 @@ export default function App() {
                   onTestIdempotency={(id) => void handleTestIdempotency(id)}
                 />
               </div>
-            </div>
-          </div>
-        )}
+            )}
+          </RevealSection>
+        </div>
+      </section>
 
-        <LiveEngineShowcase />
-        <ProjectStorySection
-          githubRepoUrl={config?.githubRepoUrl}
-          onOpenCodeModal={() => setLegalModal('code')}
-        />
+      {/* Scroll Section 3: Matching Motor CoDi + Project Story */}
+      <main className="mx-auto max-w-7xl px-5 pb-12 sm:px-10">
+        <RevealSection delayMs={60}>
+          <LiveEngineShowcase />
+        </RevealSection>
+        <RevealSection delayMs={120}>
+          <ProjectStorySection
+            githubRepoUrl={config?.githubRepoUrl}
+            onOpenCodeModal={() => setLegalModal('code')}
+          />
+        </RevealSection>
       </main>
 
-      {/* Clean Footer */}
-      <footer className="mt-14 border-t border-[#EFECE6] py-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[#78716C] sm:px-6">
+      {/* Required Fine-Print Footer */}
+      <footer className="border-t border-[#E7E0D5] bg-[#FAF7F2] py-7">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-[#78716C] sm:px-10">
           <div className="space-y-1">
-            <p className="font-medium text-[#141413]">
+            <p className="font-medium text-[#1C1917]">
               Proyecto desarrollado para el <strong>Hackatón México 2026</strong> · Creado por{' '}
               <strong>Kelpie Alcalá</strong>.
             </p>
             <p className="text-[11px]">
               <strong>MesaYa</strong> integra pagos CoDi® mediante el API de pey. No es un producto
-              oficial de pey ni de Banco de México. Negocios y menús precargados son ficticios para
+              oficial de pey ni de Banco de México. Negocios y datos precargados son ficticios para
               demostración.
             </p>
           </div>
-          <div className="flex items-center gap-4 font-semibold text-[#141413]">
-            <button
-              type="button"
-              onClick={() => setLegalModal('privacy')}
-              className="cursor-pointer hover:underline"
-            >
+          <div className="flex items-center gap-4 font-semibold text-[#1C1917]">
+            <button type="button" onClick={() => setLegalModal('privacy')} className="cursor-pointer hover:underline">
               Aviso de Privacidad
             </button>
-            <button
-              type="button"
-              onClick={() => setLegalModal('howto')}
-              className="cursor-pointer hover:underline"
-            >
+            <button type="button" onClick={() => setLegalModal('howto')} className="cursor-pointer hover:underline">
               Cómo funciona
             </button>
           </div>

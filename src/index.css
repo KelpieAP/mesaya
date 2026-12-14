@@ -3,14 +3,15 @@
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #FAF9F6;
-    color: #141413;
+    background-color: #FAF7F2;
+    color: #1C1917;
   }
 
-  .font-serif-display {
-    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+  .font-serif-display,
+  .font-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
   .font-mono {
@@ -24,71 +25,18 @@
   }
 }
 
-/* Fintech motion, visible aurora & dot-grid layer */
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  position: relative;
-  overflow-x: hidden;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
-  background-size: 24px 24px;
+@keyframes bistroGlow {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.75; }
+  50% { transform: scale(1.06) translateY(-6px); opacity: 1; }
 }
 
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(72px);
-  animation: ambientDrift 14s ease-in-out infinite alternate;
-}
-
-body::before {
-  top: -140px;
-  left: -120px;
-  width: 520px;
-  height: 520px;
-  background: rgba(16, 185, 129, 0.17);
-}
-
-body::after {
-  bottom: -160px;
-  right: -100px;
-  width: 540px;
-  height: 540px;
-  background: rgba(245, 158, 11, 0.14);
-  animation-delay: -7s;
-}
-
-/* Let body dot-grid & aurora shine through root wrapper */
-#root > .min-h-screen {
-  background-color: transparent !important;
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes ambientDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(34px, 24px, 0) scale(1.08); }
-}
-
-@keyframes fadeUpIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes qrPopIn {
-  0% { opacity: 0; transform: scale(0.92); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes qrGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28), 0 12px 28px -10px rgba(15, 23, 42, 0.18); }
-  50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0), 0 14px 32px -10px rgba(15, 23, 42, 0.24); }
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes livePulse {
@@ -103,29 +51,19 @@ body::after {
   100% { left: 92%; opacity: 0; }
 }
 
-main > * {
-  animation: fadeUpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-main > *:nth-child(2) { animation-delay: 0.05s; }
-main > *:nth-child(3) { animation-delay: 0.10s; }
-main > *:nth-child(4) { animation-delay: 0.15s; }
-main > *:nth-child(5) { animation-delay: 0.20s; }
-
-img[alt*="QR"] {
-  animation: qrPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both, qrGlow 2.6s ease-in-out infinite;
+.bistro-glow {
+  animation: bistroGlow 8s ease-in-out infinite;
 }
 
-span.rounded-full.bg-emerald-500,
-span.rounded-full.bg-emerald-600,
-span.rounded-full.bg-green-500 {
-  animation: livePulse 2s ease-in-out infinite;
+.phone-float {
+  animation: phoneFloat 6s ease-in-out infinite;
 }
 
 .flow-track {
   position: relative;
   height: 3px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.10);
+  background: rgba(180, 83, 9, 0.14);
   overflow: hidden;
 }
 
@@ -135,35 +73,15 @@ span.rounded-full.bg-green-500 {
   width: 16px;
   height: 7px;
   border-radius: 999px;
-  background: #10b981;
-  box-shadow: 0 0 10px #10b981;
+  background: #B45309;
+  box-shadow: 0 0 10px rgba(180, 83, 9, 0.6);
   animation: flowDot 2.1s linear infinite;
 }
 
-button:not(:disabled),
-a[class*="rounded-full"],
-a[class*="rounded-2xl"],
-a[class*="rounded-xl"] {
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-}
-
-button:not(:disabled):hover,
-a[class*="rounded-full"]:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.22);
-}
-
-button:not(:disabled):active {
-  transform: scale(0.98);
-}
-
-[class*="rounded-3xl"],
-[class*="rounded-2xl"] {
-  transition: box-shadow 0.24s ease, border-color 0.24s ease;
-}
-
-details[open] > *:not(summary) {
-  animation: fadeUpIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+span.rounded-full.bg-emerald-500,
+span.rounded-full.bg-emerald-600,
+span.rounded-full.bg-green-500 {
+  animation: livePulse 2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

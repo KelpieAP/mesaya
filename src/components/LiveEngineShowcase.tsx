@@ -10,76 +10,77 @@ export function LiveEngineShowcase() {
   const annualSavings = monthlySavings * 12;
 
   return (
-    <section className="mt-10 space-y-5">
-      <div className="overflow-hidden rounded-3xl border border-[#E7E5E0] bg-white/90 p-6 text-slate-900 shadow-sm backdrop-blur-md sm:p-8">
-        {/* Live Trust Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E0] pb-4">
+    <section id="motor-codi" className="mt-12">
+      <div className="overflow-hidden rounded-3xl border border-[#E7E0D5] bg-[#FFFDF9] p-6 text-[#1C1917] shadow-sm sm:p-9">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E0D5] pb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-1 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800">
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
               Red CoDi® Banxico / SPEI 24/7
             </span>
-            <span className="rounded-full border border-[#E7E5E0] bg-[#FAF9F6] px-3 py-1 text-[11px] font-semibold text-slate-600">
+            <span className="rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-1 text-[11px] font-semibold text-[#57534E]">
               Restaurantes y Taquerías
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-            <span className="inline-flex items-center gap-1"><Zap className="h-3.5 w-3.5 text-emerald-700" /> Liquidación &lt; 3 seg</span>
-            <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-emerald-700" /> HMAC-SHA256</span>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-[#57534E]">
+            <span className="inline-flex items-center gap-1">
+              <Zap className="h-3.5 w-3.5 text-[#B45309]" /> Liquidación &lt; 3 seg
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" /> HMAC-SHA256
+            </span>
           </div>
         </div>
 
-        {/* Animated 4-Stage Real-Time Pipeline */}
         <div className="mt-6">
-          <p className="mb-3 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            <Activity className="h-3.5 w-3.5 text-emerald-700" />
-            Motor CoDi® en Tiempo Real
+          <p className="mb-3 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+            <Activity className="h-3.5 w-3.5" />
+            Motor CoDi® Integrado
           </p>
           <div className="grid items-center gap-3 md:grid-cols-7">
-            <div className="rounded-2xl border border-[#E7E5E0] bg-[#FAF9F6] p-3.5">
-              <div className="text-[10px] font-bold uppercase text-emerald-700">1. Origen</div>
-              <div className="mt-1 text-xs font-bold text-slate-900">Mesa / Celular</div>
-              <div className="mt-0.5 text-[11px] text-slate-500">QR o Push</div>
+            <div className="rounded-2xl border border-[#E7E0D5] bg-[#FAF7F2] p-3.5">
+              <div className="text-[10px] font-bold uppercase text-[#B45309]">1. Origen</div>
+              <div className="mt-1 text-xs font-bold">Mesa / Celular</div>
+              <div className="mt-0.5 text-[11px] text-[#78716C]">QR o Push</div>
             </div>
             <div className="hidden items-center px-1 md:flex">
               <div className="flow-track w-full"><div className="flow-dot" /></div>
             </div>
-            <div className="rounded-2xl border border-[#E7E5E0] bg-[#FAF9F6] p-3.5">
-              <div className="text-[10px] font-bold uppercase text-emerald-700">2. API pey</div>
-              <div className="mt-1 text-xs font-bold text-slate-900">Orden CoDi®</div>
-              <div className="mt-0.5 text-[11px] text-slate-500">Monto exacto</div>
+            <div className="rounded-2xl border border-[#E7E0D5] bg-[#FAF7F2] p-3.5">
+              <div className="text-[10px] font-bold uppercase text-[#B45309]">2. API pey</div>
+              <div className="mt-1 text-xs font-bold">Orden CoDi®</div>
+              <div className="mt-0.5 text-[11px] text-[#78716C]">Monto exacto</div>
             </div>
             <div className="hidden items-center px-1 md:flex">
               <div className="flow-track w-full"><div className="flow-dot" style={{ animationDelay: '0.7s' }} /></div>
             </div>
-            <div className="rounded-2xl border border-[#E7E5E0] bg-[#FAF9F6] p-3.5">
-              <div className="text-[10px] font-bold uppercase text-emerald-700">3. Banxico</div>
-              <div className="mt-1 text-xs font-bold text-slate-900">App Bancaria</div>
-              <div className="mt-0.5 text-[11px] text-slate-500">SPEI $0.00</div>
+            <div className="rounded-2xl border border-[#E7E0D5] bg-[#FAF7F2] p-3.5">
+              <div className="text-[10px] font-bold uppercase text-[#B45309]">3. Banxico</div>
+              <div className="mt-1 text-xs font-bold">App Bancaria</div>
+              <div className="mt-0.5 text-[11px] text-[#78716C]">SPEI $0.00</div>
             </div>
             <div className="hidden items-center px-1 md:flex">
               <div className="flow-track w-full"><div className="flow-dot" style={{ animationDelay: '1.4s' }} /></div>
             </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
               <div className="text-[10px] font-bold uppercase text-emerald-700">4. Webhook</div>
-              <div className="mt-1 text-xs font-bold text-slate-900">Conciliado ✓</div>
-              <div className="mt-0.5 text-[11px] text-slate-600">Tiempo real</div>
+              <div className="mt-1 text-xs font-bold">Conciliado ✓</div>
+              <div className="mt-0.5 text-[11px] text-[#57534E]">Mesa cerrada</div>
             </div>
           </div>
         </div>
 
-        {/* Interactive ROI Calculator */}
-        <div className="mt-6 grid gap-5 rounded-2xl border border-[#E7E5E0] bg-[#FAF9F6] p-5 lg:grid-cols-12">
+        <div className="mt-6 grid gap-5 rounded-2xl border border-[#E7E0D5] bg-[#FAF7F2] p-5 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#B45309]">
               <Sparkles className="h-3.5 w-3.5" />
               Simulador de ahorro real vs terminal bancaria (4.06% IVA incl.)
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-xs text-slate-600">
+              <label className="block text-xs text-[#57534E]">
                 <span className="flex justify-between">
                   <span>Mesas al día</span>
-                  <strong className="text-slate-900">{volume}</strong>
+                  <strong className="text-[#1C1917]">{volume}</strong>
                 </span>
                 <input
                   type="range"
@@ -88,13 +89,13 @@ export function LiveEngineShowcase() {
                   step={5}
                   value={volume}
                   onChange={(e) => setVolume(Number(e.target.value))}
-                  className="mt-2 w-full cursor-pointer accent-emerald-700"
+                  className="mt-2 w-full cursor-pointer accent-[#B45309]"
                 />
               </label>
-              <label className="block text-xs text-slate-600">
+              <label className="block text-xs text-[#57534E]">
                 <span className="flex justify-between">
                   <span>Ticket promedio</span>
-                  <strong className="text-slate-900">${ticket.toLocaleString('es-MX')}</strong>
+                  <strong className="text-[#1C1917]">${ticket.toLocaleString('es-MX')}</strong>
                 </span>
                 <input
                   type="range"
@@ -103,27 +104,27 @@ export function LiveEngineShowcase() {
                   step={50}
                   value={ticket}
                   onChange={(e) => setTicket(Number(e.target.value))}
-                  className="mt-2 w-full cursor-pointer accent-emerald-700"
+                  className="mt-2 w-full cursor-pointer accent-[#B45309]"
                 />
               </label>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E7E5E0] bg-white p-4 shadow-2xs lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#E2D8C9] bg-[#F5EFE6] p-4 lg:col-span-5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs text-slate-500">Ahorro mensual</span>
+              <span className="text-xs font-semibold text-[#57534E]">Ahorro mensual</span>
               <span className="text-2xl font-extrabold text-emerald-700">
                 ${monthlySavings.toLocaleString('es-MX')} MXN
               </span>
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2 text-xs">
-              <span className="text-slate-500">Ahorro anual proyectado</span>
-              <span className="inline-flex items-center gap-1 font-bold text-slate-900">
+              <span className="text-[#57534E]">Ahorro anual proyectado</span>
+              <span className="inline-flex items-center gap-1 font-bold text-[#1C1917]">
                 <ArrowRight className="h-3 w-3 text-emerald-700" />
                 ${annualSavings.toLocaleString('es-MX')} MXN/año
               </span>
             </div>
-            <div className="mt-3 space-y-1.5 text-[10px] text-slate-500">
+            <div className="mt-3 space-y-1.5 text-[10px] text-[#57534E]">
               <div className="flex items-center gap-2">
                 <span className="w-20">CoDi® pey</span>
                 <div className="h-2 flex-1 rounded-full bg-emerald-100">
