@@ -1,5 +1,7 @@
 # MesaYa
 
+[![CI](https://github.com/KelpieAP/mesaya/actions/workflows/ci.yml/badge.svg)](https://github.com/KelpieAP/mesaya/actions/workflows/ci.yml)
+
 Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**, a **$0.00 de comisión** y sin esperar la terminal bancaria.
 
 - **Demo en vivo:** https://mesaya-pyzh.onrender.com
