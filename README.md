@@ -5,7 +5,7 @@
 Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**, a **$0.00 de comisión** y sin esperar la terminal bancaria.
 
 - **Demo en vivo:** https://mesaya-pyzh.onrender.com
-- **Video Demo (YouTube):** https://youtu.be/3ctZSD9jPFU
+- **Video Demo (YouTube):** https://youtu.be/DkTWQNUvvQs
 
 <!-- HACKATON-CRITERIA-START -->
 ## Guía rápida para el Jurado (5 Criterios Oficiales · Hackatón México 2026)
@@ -14,11 +14,11 @@ Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**,
 
 | Criterio Oficial (Peso) | Segundo en Video | Qué demuestra | Evidencia en Código |
 | :--- | :---: | :--- | :--- |
-| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:09` Generación QR](https://youtu.be/3ctZSD9jPFU?t=9) · [`0:22` Escaneo real](https://youtu.be/3ctZSD9jPFU?t=22) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
-| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/3ctZSD9jPFU?t=0) · [`0:33` Ahorro 4.06%](https://youtu.be/3ctZSD9jPFU?t=33) | Taquerías, fondas y cafés dividen cuentas por platillo sin terminal bancaria ni 4.06% de comisión | [README.md](README.md) |
-| **3. Experiencia y diseño (15%)** | [`0:09` Flujo UX](https://youtu.be/3ctZSD9jPFU?t=9) | QR por mesa en 1 clic, modo jurado `$0.01 MXN`, propina y caja de mesero en vivo vía SSE | [src/App.tsx](src/App.tsx) |
-| **4. Ejecución técnica (15%)** | [`0:33` Webhook e Idempotencia](https://youtu.be/3ctZSD9jPFU?t=33) | Webhook `standardwebhooks` HMAC-SHA256 antes de `express.json()`, idempotencia SQLite y pruebas automatizadas | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) · [Pruebas automatizadas](server/__tests__/api.test.mjs) |
-| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/3ctZSD9jPFU?t=0) · [`0:48` Ventajas](https://youtu.be/3ctZSD9jPFU?t=48) | Caja colaborativa por platillo en tiempo real + hablador QR imprimible y ahorro exacto en vivo | [src/App.tsx](src/App.tsx) |
+| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:09` Generación QR](https://youtu.be/DkTWQNUvvQs?t=9) · [`0:22` Escaneo real](https://youtu.be/DkTWQNUvvQs?t=22) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
+| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/DkTWQNUvvQs?t=0) · [`0:33` Ahorro 4.06%](https://youtu.be/DkTWQNUvvQs?t=33) | Taquerías, fondas y cafés dividen cuentas por platillo sin terminal bancaria ni 4.06% de comisión | [README.md](README.md) |
+| **3. Experiencia y diseño (15%)** | [`0:09` Flujo UX](https://youtu.be/DkTWQNUvvQs?t=9) | QR por mesa en 1 clic, modo jurado `$0.01 MXN`, propina y caja de mesero en vivo vía SSE | [src/App.tsx](src/App.tsx) |
+| **4. Ejecución técnica (15%)** | [`0:33` Webhook e Idempotencia](https://youtu.be/DkTWQNUvvQs?t=33) | Webhook `standardwebhooks` HMAC-SHA256 antes de `express.json()`, idempotencia SQLite y pruebas automatizadas | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) · [Pruebas automatizadas](server/__tests__/api.test.mjs) |
+| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/DkTWQNUvvQs?t=0) · [`0:48` Ventajas](https://youtu.be/DkTWQNUvvQs?t=48) | Caja colaborativa por platillo en tiempo real + hablador QR imprimible y ahorro exacto en vivo | [src/App.tsx](src/App.tsx) |
 
 ## Ventajas clave frente a otras propuestas
 
