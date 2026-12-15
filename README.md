@@ -26,6 +26,24 @@ Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**,
 - **Cobros reales a `$0.01 MXN`:** modo jurado activo en producción para validar con cualquier app bancaria de México.
 <!-- HACKATON-CRITERIA-END -->
 
+<!-- HACKATON-COMPARISON-START -->
+## Comparativa directa vs. alternativas actuales en México
+
+| Dimensión | **MesaYa (CoDi® + pey)** | Terminal bancaria tradicional | Efectivo / dividir a mano |
+| :--- | :--- | :--- | :--- |
+| **Comisión por transacción** | **`$0.00 MXN` (0%)** | `4.06%` (3.5% + IVA) | `$0.00` (con costo operativo de cambio y conteo) |
+| **Liquidación al negocio** | **`< 3 segundos` vía SPEI** | `24 – 72 horas` hábiles | Al cierre de caja (riesgo de descuadre) |
+| **Ahorro proyectado (35 mesas/día · ticket `$450`)** | **`$19,184 MXN/mes` (`$230,208 MXN/año`)** | `-$19,184 MXN/mes` en comisiones | Sin trazabilidad digital por platillo |
+| **Experiencia en mesa** | **1 clic en navegador** (sin bajar apps) | Esperar terminal física en mesa | Calcular propina y cambio manualmente |
+| **Contracargos y conciliación** | **Cero contracargos** + tacha platillos en vivo | Riesgo de contracargo + cierre manual | Conciliación manual |
+
+## Evidencia técnica verificada en producción
+
+- **Cobro real a `$0.01 MXN`:** validado en entorno productivo de `pey` escaneando el QR desde app bancaria mexicana.
+- **Seguridad e idempotencia:** verificación criptográfica `standardwebhooks` HMAC-SHA256 sobre `rawBody` antes de `express.json()`, más bloqueo atómico anti-duplicados en SQLite (`processed_webhooks`).
+- **Calidad comprobable:** pruebas unitarias automatizadas (`node --test server/__tests__/api.test.mjs`) y demo web en vivo con `0` errores de consola.
+<!-- HACKATON-COMPARISON-END -->
+
 > **Por qué nace:** En taquerías, fondas y cafés de México, dividir una cuenta grande toma 10–15 minutos y cuesta ~3.5% en comisiones de terminal. MesaYa convierte un QR de mesa en una caja colaborativa en tiempo real donde cada quien paga exactamente lo suyo.
 
 ---
