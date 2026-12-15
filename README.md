@@ -46,7 +46,7 @@ Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**,
 - **Calidad comprobable:** pruebas unitarias automatizadas (`node --test server/__tests__/api.test.mjs`) y demo web en vivo con `0` errores de consola.
 <!-- HACKATON-COMPARISON-END -->
 
-> **Por qué nace:** En taquerías, fondas y cafés de México, dividir una cuenta grande toma 10–15 minutos y cuesta ~3.5% en comisiones de terminal. MesaYa convierte un QR de mesa en una caja colaborativa en tiempo real donde cada quien paga exactamente lo suyo.
+> **Por qué nace:** En taquerías, fondas y cafés de México, dividir una cuenta grande toma 10–15 minutos y cuesta 4.06% (3.5% + IVA) en comisiones de terminal. MesaYa convierte un QR de mesa en una caja colaborativa en tiempo real donde cada quien paga exactamente lo suyo.
 
 ---
 

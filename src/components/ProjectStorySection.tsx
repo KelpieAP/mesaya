@@ -22,7 +22,7 @@ export function ProjectStorySection({ githubRepoUrl, onOpenCodeModal }: ProjectS
             ¿Por qué nace MesaYa?
           </span>
           <h2 className="mt-3 font-serif-display text-3xl leading-tight text-[#141413]">
-            Cobrar una mesa grande en México no debería costar el 3.5% ni tomar 15 minutos.
+            Cobrar una mesa grande en México no debería costar el 4.06% (3.5% + IVA) ni tomar 15 minutos.
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
             En fondas, taquerías y cafés, cuando un grupo pide dividir la cuenta el mesero pasa
@@ -38,10 +38,10 @@ export function ProjectStorySection({ githubRepoUrl, onOpenCodeModal }: ProjectS
               <Coins className="h-4 w-4 text-emerald-700" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-[#141413]">
-              3.5% perdido en terminales
+              4.06% perdido en terminales
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
-              Las terminales tradicionales cobran ~3.5% + IVA en cada consumo. En una taquería con
+              Las terminales tradicionales cobran 4.06% (3.5% + IVA) en cada consumo. En una taquería con
               margen ajustado, eso se come la ganancia de la jornada.
             </p>
           </div>
