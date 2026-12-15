@@ -261,7 +261,7 @@ export default function App() {
                 });
               }}
               peyMode={config?.peyMode}
-              videoUrl="https://youtu.be/3ctZSD9jPFU"
+              videoUrl="https://youtu.be/DkTWQNUvvQs"
               githubRepoUrl={config?.githubRepoUrl}
               onOpenHowTo={() => setLegalModal('howto')}
               onOpenCode={() => setLegalModal('code')}
