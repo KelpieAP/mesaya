@@ -74,7 +74,7 @@ export function CompactMenu({
               <span className="text-[10px] font-normal opacity-70">QR/Push real sin registro</span>
             </span>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${
                 isDemoPesoMode ? 'bg-emerald-100 text-emerald-800' : 'bg-black/10 opacity-70'
               }`}
             >

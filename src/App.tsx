@@ -166,7 +166,7 @@ export default function App() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-between bg-[#FAF7F2] px-3 py-5">
         {toast && (
-          <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-2.5 text-xs font-semibold shadow-lg">
+          <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-[80] pointer-events-auto rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-2.5 text-xs font-semibold shadow-lg">
             {toast.text}
           </div>
         )}
@@ -226,7 +226,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
       {toast && (
-        <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-3 text-xs font-semibold shadow-lg">
+        <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#E7E0D5] bg-[#FFFDF9] px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-rose-600'}`} />
             <span>{toast.text}</span>

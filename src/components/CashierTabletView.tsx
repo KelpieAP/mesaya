@@ -32,6 +32,7 @@ export function CashierTabletView({
   const [calcAvgTicket, setCalcAvgTicket] = useState(450);
   const monthlySavings = Math.round(calcTablesPerDay * calcAvgTicket * 30 * 0.0406);
   const confirmedPayments = table.payments.filter((p) => p.status === 'PAID');
+  const totalTipsMxn = confirmedPayments.reduce((acc, p) => acc + (p.tipMxn || 0), 0);
 
   return (
     <div className="p-6 sm:p-7">
@@ -73,10 +74,15 @@ export function CashierTabletView({
       {/* 3 Clean Airy Metrics */}
       <div className="grid grid-cols-3 gap-4 border-b border-[#EFECE6] py-5">
         <div>
-          <p className="text-[11px] font-medium text-[#78716C]">Cobrado</p>
+          <p className="text-[11px] font-medium text-[#78716C]">Cobrado (consumo)</p>
           <p className="mt-0.5 text-2xl font-extrabold text-emerald-700">
             ${table.paidMxn.toFixed(0)}
           </p>
+          {totalTipsMxn > 0 && (
+            <p className="text-[10px] font-semibold text-emerald-700/80">
+              +${totalTipsMxn.toFixed(2)} propina
+            </p>
+          )}
         </div>
         <div>
           <p className="text-[11px] font-medium text-[#78716C]">Por cobrar</p>
@@ -89,6 +95,7 @@ export function CashierTabletView({
           <p className="mt-0.5 text-2xl font-extrabold text-emerald-700">
             ${table.savedCommissionMxn.toFixed(2)}
           </p>
+          <p className="text-[10px] text-[#78716C]">4.06% s/ total + propina</p>
         </div>
       </div>
 
