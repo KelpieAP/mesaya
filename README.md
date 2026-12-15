@@ -4,6 +4,28 @@ Divide y paga la cuenta de tu mesa desde el celular con **CoDi®** vía **pey**,
 
 - **Demo en vivo:** https://mesaya-pyzh.onrender.com
 - **Video Demo (YouTube):** https://youtu.be/3ctZSD9jPFU
+
+<!-- HACKATON-CRITERIA-START -->
+## Guía rápida para el Jurado (5 Criterios Oficiales · Hackatón México 2026)
+
+> Cada fila enlaza al segundo exacto del video demo (`1:03`) y al archivo de código en este repositorio:
+
+| Criterio Oficial (Peso) | Segundo en Video | Qué demuestra | Evidencia en Código |
+| :--- | :---: | :--- | :--- |
+| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:09` Generación QR](https://youtu.be/3ctZSD9jPFU?t=9) · [`0:22` Escaneo real](https://youtu.be/3ctZSD9jPFU?t=22) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
+| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/3ctZSD9jPFU?t=0) · [`0:33` Ahorro 4.06%](https://youtu.be/3ctZSD9jPFU?t=33) | Taquerías, fondas y cafés dividen cuentas por platillo sin terminal bancaria ni 4.06% de comisión | [README.md](README.md) |
+| **3. Experiencia y diseño (15%)** | [`0:09` Flujo UX](https://youtu.be/3ctZSD9jPFU?t=9) | QR por mesa en 1 clic, modo jurado `$0.01 MXN`, propina y caja de mesero en vivo vía SSE | [src/App.tsx](src/App.tsx) |
+| **4. Ejecución técnica (15%)** | [`0:33` Webhook e Idempotencia](https://youtu.be/3ctZSD9jPFU?t=33) | Webhook `standardwebhooks` HMAC-SHA256 antes de `express.json()`, idempotencia SQLite y pruebas automatizadas | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) · [Pruebas automatizadas](server/__tests__/api.test.mjs) |
+| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/3ctZSD9jPFU?t=0) · [`0:48` Ventajas](https://youtu.be/3ctZSD9jPFU?t=48) | Caja colaborativa por platillo en tiempo real + hablador QR imprimible y ahorro exacto en vivo | [src/App.tsx](src/App.tsx) |
+
+## Ventajas clave frente a otras propuestas
+
+- **Demo web en 1 clic (sin descargas ni APKs):** funciona directo en cualquier navegador móvil o de escritorio sin instalar apps.
+- **Código 100% abierto y auditable:** frontend + backend completos en GitHub con pruebas automatizadas (`node --test`).
+- **Uso multi-endpoint real de `pey`:** `POST /codi/qr` + `POST /codi/pn` (Push) + Standard Webhooks HMAC-SHA256.
+- **Cobros reales a `$0.01 MXN`:** modo jurado activo en producción para validar con cualquier app bancaria de México.
+<!-- HACKATON-CRITERIA-END -->
+
 > **Por qué nace:** En taquerías, fondas y cafés de México, dividir una cuenta grande toma 10–15 minutos y cuesta ~3.5% en comisiones de terminal. MesaYa convierte un QR de mesa en una caja colaborativa en tiempo real donde cada quien paga exactamente lo suyo.
 
 ---
